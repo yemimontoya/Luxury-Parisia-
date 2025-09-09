@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LuxuryDrive RP — Location de voitures de luxe (GTA RP)</title>
+  <meta name="description" content="Location de voitures de luxe pour serveurs GTA RP / FiveM — Réservez une supercar, limousine ou muscle car pour vos sessions RP." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070707; /* presque noir */
+      --card:#0f0f0f;
+      --gold:#d4af37; /* doré */
+      --muted:#a8a8a8;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#020202 0%, #0b0b0b 100%); color:#fff; -webkit-font-smoothing:antialiased}
+    a{color:var(--gold);text-decoration:none}
+
+    /* container */
+    .wrap{max-width:1100px;margin:32px auto;padding:24px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(212,175,55,0.06));display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,0.08)}
+    .logo strong{color:var(--gold);font-size:18px}
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav{display:flex;gap:18px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:#fff;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--gold), #c99e2a);color:#080808;border:none;box-shadow:0 6px 18px rgba(212,175,55,0.12)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero-card{background:var(--card);padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow: 0 8px 30px rgba(0,0,0,0.6)}
+    .hero h2{margin:0 0 8px 0;font-size:32px}
+    .hero p{color:var(--muted);margin:0 0 18px 0}
+    .features{display:flex;gap:12px;margin-top:12px}
+    .chip{padding:8px 12px;background:var(--glass);border-radius:999px;font-weight:600;color:var(--gold);font-size:13px;border:1px solid rgba(212,175,55,0.06)}
+
+    /* car cards */
+    .cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%;height:160px;object-fit:cover;display:block}
+    .card-body{padding:12px}
+    .card-title{display:flex;justify-content:space-between;align-items:center}
+    .price{color:var(--gold);font-weight:800}
+    .muted{color:var(--muted);font-size:13px}
+    .card-footer{display:flex;gap:10px;padding:12px;border-top:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, transparent, rgba(255,255,255,0.01));}
+    .small{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;font-weight:700}
+
+    /* right column: booking */
+    .booking{position:relative}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,select,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:#fff}
+    label{font-size:13px;color:var(--muted)}
+    .submit{display:block;margin-top:8px}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+    .gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+
+    footer{margin-top:36px;padding:24px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:950px){.hero{grid-template-columns:1fr;}.hero-card{margin-bottom:12px}.gallery{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:520px){.gallery{grid-template-columns:1fr}.wrap{padding:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo"><strong>LD</strong></div>
+        <div>
+          <h1>LuxuryDrive RP</h1>
+          <p>Location de voitures de luxe — GTA RP / FiveM</p>
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="#vehicules">Véhicules</a>
+        <a class="btn" href="#galerie">Galerie</a>
+        <a class="btn primary" href="#reserver">Réserver</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <h2>Conduis le luxe — fais vivre ton RP</h2>
+            <p>Supercars, limousines, muscle cars et véhicules exotiques pour tes sessions Grand Theft Auto RP. Service rapide, livraison sur place sur demande.</p>
+            <div class="features">
+              <div class="chip">Livraison possible</div>
+              <div class="chip">Contrats RP & scénarios</div>
+              <div class="chip">Paiement en jeu</div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="muted">Contact</div>
+            <div style="font-weight:800;color:var(--gold);margin-top:6px">discord.gg/tonserveur</div>
+          </div>
+        </div>
+
+        <div class="cars" id="vehicules">
+          <!-- carte 1 -->
+          <article class="card">
+            <img src="https://picsum.photos/seed/supercar/800/500" alt="Supercar">
+            <div class="card-body">
+              <div class="card-title">
+                <div>
+                  <div style="font-weight:800">Pegassi Tempesta</div>
+                  <div class="muted">Supercar — 2 joueurs</div>
+                </div>
+                <div class="price">$ 1,200 / session</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="small" onclick="prefill('Pegassi Tempesta')">Réserver</button>
+              <button class="small" onclick="showDetails('Pegassi Tempesta','Supercar rapide, idéale pour courses RP')">Détails</button>
+            </div>
+          </article>
+
+          <!-- carte 2 -->
+          <article class="card">
+            <img src="https://picsum.photos/seed/limousine/800/500" alt="Limousine">
+            <div class="card-body">
+              <div class="card-title">
+                <div>
+                  <div style="font-weight:800">Enus Cognoscenti</div>
+                  <div class="muted">Limousine — 6 joueurs</div>
+                </div>
+                <div class="price">$ 2,000 / session</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="small" onclick="prefill('Enus Cognoscenti')">Réserver</button>
+              <button class="small" onclick="showDetails('Enus Cognoscenti','Parfaite pour VIP & événements RP')">Détails</button>
+            </div>
+          </article>
+
+          <!-- carte 3 -->
+          <article class="card">
+            <img src="https://picsum.photos/seed/muscle/800/500" alt="Muscle car">
+            <div class="card-body">
+              <div class="card-title">
+                <div>
+                  <div style="font-weight:800">Vapid Dominator</div>
+                  <div class="muted">Muscle — 2 joueurs</div>
+                </div>
+                <div class="price">$ 900 / session</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="small" onclick="prefill('Vapid Dominator')">Réserver</button>
+              <button class="small" onclick="showDetails('Vapid Dominator','Muscle car classique — forte présence RP')">Détails</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <aside class="booking hero-card" id="reserver">
+        <h3 style="margin-top:0">Réserver un véhicule</h3>
+        <p class="muted">Remplis le formulaire ci-dessous. Nous répondons sur Discord / en jeu.</p>
+        <form id="bookingForm">
+          <label for="veh">Véhicule</label>
+          <input id="veh" name="vehicule" placeholder="Ex: Pegassi Tempesta" required />
+
+          <label for="date">Date & heure</label>
+          <input id="date" name="date" placeholder="2025-09-20 21:00" required />
+
+          <label for="dur">Durée (en sessions)</label>
+          <select id="dur" name="duree">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+
+          <label for="name">Pseudo (en jeu)</label>
+          <input id="name" name="pseudo" placeholder="TonPseudoRP" required />
+
+          <label for="contact">Contact (Discord / téléphone)</label>
+          <input id="contact" name="contact" placeholder="Discord#1234" required />
+
+          <label for="msg">Message / scénario</label>
+          <textarea id="msg" name="message" rows="3" placeholder="Livraison ? arrivée VIP ? musique à fond ?"></textarea>
+
+          <button class="btn primary submit" type="submit">Envoyer la demande</button>
+          <div id="formMsg" style="margin-top:8px;font-size:14px;color:var(--muted)"></div>
+        </form>
+
+        <div style="margin-top:18px;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(212,175,55,0.04), rgba(212,175,55,0.02));border:1px solid rgba(212,175,55,0.06)">
+          <div style="font-weight:800;color:var(--gold)">Comment ça marche</div>
+          <div class="muted" style="margin-top:6px">1. Envoie ta demande → 2. On confirme sur Discord → 3. Paiement en jeu / arrangement RP</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="galerie">
+      <h3 style="margin-top:26px">Galerie</h3>
+      <div class="gallery">
+        <img src="https://picsum.photos/seed/gallery1/800/600" alt="Galerie 1" />
+        <img src="https://picsum.photos/seed/gallery2/800/600" alt="Galerie 2" />
+        <img src="https://picsum.photos/seed/gallery3/800/600" alt="Galerie 3" />
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <div style="font-weight:800">LuxuryDrive RP</div>
+        <div class="muted">© 2025 — Serveur GTA RP</div>
+      </div>
+      <div style="text-align:right">
+        <div class="muted">Besoin d'aide ?</div>
+        <div style="font-weight:800;color:var(--gold)">discord.gg/tonserveur</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // petites fonctions JS pour l'interaction
+    function prefill(name){
+      document.getElementById('veh').value = name;
+      document.getElementById('veh').focus();
+      window.location.hash = '#reserver';
+    }
+    function showDetails(title,desc){
+      alert(title + '\n\n' + desc + '\n\nPour réserver, cliquez sur Réserver ou utilisez le formulaire.');
+    }
+
+    // gestion du formulaire (simulé) — à remplacer par envoi réel (Webhook / serveur)
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(form);
+      const obj = Object.fromEntries(data.entries());
+      // ici tu peux remplacer par fetch vers ton webhook Discord / endpoint
+      console.log('Demande de réservation', obj);
+      const fm = document.getElementById('formMsg');
+      fm.style.color = 'var(--muted)';
+      fm.textContent = 'Demande envoyée — nous répondons sur Discord (ou en jeu).';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
